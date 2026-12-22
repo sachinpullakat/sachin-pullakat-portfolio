@@ -1,17 +1,26 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { projects } from "../data/projects";
 import TechIcon from "./TechIcon";
 
 type ProjectStory = {
   category: string;
-  situation: string;
-  solution: string;
+  situation?: string;
+  solution?: string;
   highlights: string[];
   image: string;
 };
 
 const projectStories: Record<string, ProjectStory> = {
+  nexusflow: {
+    category: "DISTRIBUTED SYSTEMS / BACKEND",
+    highlights: [
+      "In a three-node kind cluster on GitHub Actions, lease recovery completed before Kubernetes reported the paused node’s readiness as unknown.",
+      "A separate load test ran 2,256 synthetic tasks. Kubernetes scaled the worker deployment from two ready pods to five and back to two.",
+      "The Go engine runs in a browser worker for the demo. Its in-memory state resets when the tab closes.",
+    ],
+    image: "/images/projects/nexusflow.png",
+  },
   "wildlife-threat-detection": {
     category: "AI / COMPUTER VISION",
     situation:
@@ -131,7 +140,7 @@ function WorkflowPreview({ steps }: { steps: string[] }) {
         ))}
         {steps.length > visibleSteps.length && (
           <span className="rounded-lg border border-dashed border-white/15 px-3 py-2 font-mono text-[10px] text-white/45">
-            +{steps.length - visibleSteps.length} stages
+            +{steps.length - visibleSteps.length} {steps.length - visibleSteps.length === 1 ? "stage" : "stages"}
           </span>
         )}
       </div>
@@ -189,6 +198,13 @@ export default function Projects() {
   const [expandedProject, setExpandedProject] = useState<string | null>(
     null
   );
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id.startsWith("project-")) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+
   const [certificateOpen, setCertificateOpen] = useState(false);
 
   return (
@@ -244,14 +260,25 @@ export default function Projects() {
             return (
               <article
                 key={project.slug}
+                id={`project-${project.slug}`}
                 className="rounded-3xl border border-white/[0.09] bg-white/[0.02] p-3 transition-colors duration-300 hover:border-white/[0.17] sm:p-5 lg:p-6"
               >
                 <div className="grid items-center gap-6 lg:grid-cols-[1fr_0.92fr] lg:gap-9">
+                  {project.slug === "nexusflow" ? (
+                    <figure className="order-last lg:order-first min-w-0 overflow-hidden rounded-2xl border border-cyan-300/15 bg-[#0b1220]">
+                      <img src={story.image} alt="NexusFlow order graph with all four tasks complete and two sync attempts" className="block w-full" />
+                      <figcaption className="border-t border-white/10 p-4 text-sm leading-6 text-slate-300">
+                        <strong className="text-cyan-300">Try the live demo.</strong>{" "}
+                        Select “Run live in browser” to watch the Go engine recover a lost lease and retry sync. This sample runs locally in WebAssembly.
+                      </figcaption>
+                    </figure>
+                  ) : (
                   <ProjectVisual
                     image={story.image}
                     title={project.name}
                     index={index}
                   />
+                  )}
 
                   <div className="flex min-w-0 flex-col py-3 sm:px-2 lg:py-5">
                     <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.19em] text-cyan-400 sm:text-xs">
@@ -268,7 +295,7 @@ export default function Projects() {
                       </p>
 
                       <p className="text-sm leading-7 text-white/65">
-                        {story.situation}
+                        {story.situation ?? project.problem}
                       </p>
                     </div>
 
@@ -278,7 +305,7 @@ export default function Projects() {
                       </p>
 
                       <p className="text-sm leading-7 text-white/80">
-                        {story.solution}
+                        {story.solution ?? project.built}
                       </p>
                     </div>
 
@@ -290,6 +317,11 @@ export default function Projects() {
                           {project.result}
                         </span>
 
+                        {project.slug === "nexusflow" && (
+                          <a className="text-sm text-cyan-300 underline underline-offset-4" href="https://github.com/sachinpullakat/nexusflow/actions/runs/50982684445" target="_blank" rel="noreferrer">
+                            Kubernetes test on GitHub Actions ↗
+                          </a>
+                        )}
                         {project.resultConfidence === "VERIFIED" && (
                           <span className="rounded-full border border-emerald-400/20 px-2 py-1 text-[9px] font-medium uppercase tracking-wider text-emerald-300">
                             Verified

@@ -1,4 +1,4 @@
-// All fields here are VERIFIED from the uploaded CV unless commented otherwise.
+import { projects } from "./projects";
 export const profile = {
   name: "Sachin Pullakat Santosh",
   role: "Computer Science & Design Undergraduate",
@@ -17,6 +17,6 @@ export const profile = {
 export const stats = [
   { label: "7th Semester", sub: "B.E. Computer Science & Design" },
   { label: "8.07 CGPA", sub: "KSIT, Bengaluru" },
-  { label: "4 End-to-End Projects", sub: "AI/CV, backend, applied ML" },
+  { label: `${projects.length} End-to-End Projects`, sub: "AI/CV, distributed systems, applied ML" },
   { label: "2 Internships", sub: "Remedinet Technologies, Rinex" },
 ];

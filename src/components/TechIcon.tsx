@@ -7,6 +7,10 @@ type TechIconProps = {
 };
 
 const iconSlugs: Record<string, string> = {
+  go: "go",
+  docker: "docker",
+  kubernetes: "kubernetes",
+  webassembly: "webassembly",
   python: "python",
   java: "java",
   javascript: "javascript",

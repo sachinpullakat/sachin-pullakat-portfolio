@@ -15,6 +15,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "nexusflow",
+    name: "NexusFlow — Distributed Workflow Engine",
+    problem: "If a worker disappears halfway through an order, another worker must finish the job without letting a late result overwrite the recovery.",
+    built: "I built a Go scheduler that tracks task dependencies in PostgreSQL. Workers renew short leases, and only the current attempt can commit its result.",
+    stack: ["Go", "PostgreSQL", "Docker", "Kubernetes", "Next.js", "WebAssembly"],
+    pipeline: ["Validate dependencies", "Lease ready tasks", "Run in parallel", "Retry expired leases", "Commit results"],
+    result: "4 interrupted tasks recovered on a second node. All 8 finished in 24.1 seconds.",
+    resultConfidence: "VERIFIED",
+    github: "https://github.com/sachinpullakat/nexusflow",
+    demo: "https://public-demo-orcin.vercel.app/",
+    featured: true,
+  },
+
+  {
     slug: "wildlife-threat-detection",
     name: "Camouflage-Aware AI Wildlife Threat Detection",
     problem:
