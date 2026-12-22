@@ -200,9 +200,33 @@ export default function Projects() {
   );
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id.startsWith("project-")) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    if (!id.startsWith("project-")) return;
+    const card = document.getElementById(id);
+    if (!card) return;
+
+    // Late fonts and styles can change the height of the sections above us.
+    const controller = new AbortController();
+    const { signal } = controller;
+    const stop = () => controller.abort();
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { signal, once: true, passive: true });
     }
+    const align = () => {
+      if (!signal.aborted && window.location.hash === "#" + id) {
+        card.scrollIntoView({ behavior: "instant" });
+      }
+    };
+    align();
+    const onLoad = async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        align();
+        stop();
+      });
+    };
+    if (document.readyState === "complete") void onLoad();
+    else window.addEventListener("load", onLoad, { signal, once: true });
+    return stop;
   }, []);
 
   const [certificateOpen, setCertificateOpen] = useState(false);
