@@ -12,6 +12,15 @@ type ProjectStory = {
 };
 
 const projectStories: Record<string, ProjectStory> = {
+  sentinel: {
+    category: "LINUX SYSTEMS / CLOUD SECURITY",
+    highlights: [
+      "A bounded queue retained 132 of 486 events during a database pause. The disk-backed pipeline retained 486 of 486 in a repeat experiment.",
+      "After forced agent termination, the replacement process recovered 2,002 distinct records from 66 segments.",
+      "Separate workload pods raised alerts on two kind nodes sharing one kernel. Attribution used an administrator-issued inventory.",
+    ],
+    image: "/images/projects/sentinel.png",
+  },
   nexusflow: {
     category: "DISTRIBUTED SYSTEMS / BACKEND",
     highlights: [
@@ -288,7 +297,16 @@ export default function Projects() {
                 className="rounded-3xl border border-white/[0.09] bg-white/[0.02] p-3 transition-colors duration-300 hover:border-white/[0.17] sm:p-5 lg:p-6"
               >
                 <div className="grid items-center gap-6 lg:grid-cols-[1fr_0.92fr] lg:gap-9">
-                  {project.slug === "nexusflow" ? (
+                  {project.slug === "sentinel" ? (
+                    <figure className="order-last lg:order-first min-w-0 overflow-hidden rounded-2xl border border-cyan-300/15 bg-[#0b1220]">
+                      <img src={story.image} alt="Sentinel recorded process trace with three alerts and one resolved incident" className="block w-full" />
+                      <figcaption className="border-t border-white/10 p-4 text-sm leading-6 text-slate-300">
+                        <strong className="text-cyan-300">Recorded investigation.</strong>{" "}
+                        Explore a sanitized local capture. The public page has no access to a live kernel.
+                        <a className="block mt-3 text-cyan-300 underline underline-offset-4" href="https://github.com/sachinpullakat/sentinel/blob/main/CASE_STUDIES.md" target="_blank" rel="noreferrer">Read the engineering case studies ↗</a>
+                      </figcaption>
+                    </figure>
+                  ) : project.slug === "nexusflow" ? (
                     <figure className="order-last lg:order-first min-w-0 overflow-hidden rounded-2xl border border-cyan-300/15 bg-[#0b1220]">
                       <img src={story.image} alt="NexusFlow order graph with all four tasks complete and two sync attempts" className="block w-full" />
                       <figcaption className="border-t border-white/10 p-4 text-sm leading-6 text-slate-300">
@@ -411,7 +429,7 @@ export default function Projects() {
                     )}
 
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {project.stack.slice(0, 6).map((technology) => (
+                      {project.stack.slice(0, project.slug === "sentinel" ? 7 : 6).map((technology) => (
                         <span
                           key={technology}
                           className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.035] py-1 pl-1 pr-3 text-[11px] text-white/70 transition-colors hover:border-cyan-300/25 hover:text-white"
@@ -442,7 +460,7 @@ export default function Projects() {
                           rel="noreferrer"
                           className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                         >
-                          Live demo
+                          {project.slug === "sentinel" ? "Recorded demo" : "Live demo"}
                           <ArrowIcon diagonal />
                         </a>
                       )}

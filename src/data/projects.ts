@@ -15,6 +15,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "sentinel",
+    name: "Sentinel — eBPF Runtime Security Engine",
+    problem: "How can a security monitor keep evidence when PostgreSQL stops responding, without stalling a Linux workload?",
+    built: "I used eBPF to trace process, file and loopback network activity. A Go pipeline correlates events in bounded histories and writes checksummed batches to disk for replay into PostgreSQL.",
+    stack: ["C", "Go", "eBPF", "Linux", "Kubernetes", "PostgreSQL", "Docker"],
+    pipeline: ["Trace Linux events", "Correlate activity", "Buffer to disk", "Replay safely"],
+    result: "450,006 events persisted in a controlled run. P95 from kernel timestamp to rule evaluation was 461 µs, excluding persistence.",
+    resultConfidence: "VERIFIED",
+    github: "https://github.com/sachinpullakat/sentinel",
+    demo: "https://sentinel-runtime-security.vercel.app/",
+    featured: true,
+  },
+  {
     slug: "nexusflow",
     name: "NexusFlow — Distributed Workflow Engine",
     problem: "If a worker disappears halfway through an order, another worker must finish the job without letting a late result overwrite the recovery.",
