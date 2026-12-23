@@ -11,7 +11,7 @@ export const profile = {
   summary:
     "I build applied AI, computer vision, and full-stack systems — from a real-time wildlife detection pipeline to an email copilot with term-based retrieval and a multi-tenant hiring platform. Currently a 7th-semester Computer Science & Design student at KSIT, Bengaluru, working toward AI/software engineering roles.",
   heroSupport:
-    "I build practical AI systems across computer vision, intelligent automation, and full-stack software — from real-time perception pipelines to production-oriented AI applications.",
+    "I build full-stack AI applications and computer vision pipelines. My systems work spans Linux runtime security and distributed workflow engines.",
 };
 
 export const stats = [

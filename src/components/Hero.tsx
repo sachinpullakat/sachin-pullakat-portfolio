@@ -7,57 +7,47 @@ import {
   Network,
 } from "lucide-react";
 import { profile } from "../data/profile";
-import HeroBackdrop from "./HeroBackdrop";
+import Portrait from "./Portrait";
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden px-6 py-16 sm:py-20 lg:py-24"
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden px-5 py-8 sm:px-8 lg:pt-10 lg:pb-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute left-[8%] top-[18%] h-72 w-72 rounded-full bg-blue-500/[0.07] blur-[120px]" />
-        <div className="absolute bottom-0 right-[15%] h-64 w-64 rounded-full bg-indigo-500/[0.06] blur-[110px]" />
-      </div>
-
-      <HeroBackdrop />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-6">
-        <div className="relative max-w-3xl">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-3">
+        <div className="relative max-w-3xl sm:max-lg:mx-auto sm:max-lg:text-center">
+          <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-40" />
+              <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-blue-400 opacity-40" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" />
             </span>
 
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-300 sm:text-xs">
+            <span className="font-mono text-[clamp(8px,2.4vw,10px)] uppercase tracking-[0.1em] text-slate-300 sm:text-xs">
               {profile.role}
             </span>
           </div>
 
-          <p className="section-kicker mb-5">
+          <p className="section-kicker mb-4 max-md:text-[10px] max-md:tracking-wider">
             {profile.focus}
           </p>
 
-          <h1 className="max-w-4xl font-display text-[clamp(3.1rem,8vw,6.8rem)] font-semibold leading-[0.98] tracking-[-0.075em] text-white">
+          <h1 className="max-w-4xl font-display text-[clamp(2rem,10.2vw,4.8rem)] lg:text-[clamp(2rem,5.9vw,5rem)] font-semibold leading-[0.98] tracking-[-0.075em] text-white">
             Sachin
             <br />
-            <span className="bg-gradient-to-r from-white via-slate-200 to-slate-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
               Pullakat Santosh.
             </span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg sm:leading-9">
+          <p className="mt-5 max-w-xl sm:max-lg:mx-auto text-[15px] leading-relaxed text-slate-300 lg:text-lg">
             {profile.heroSupport}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex sm:max-lg:justify-center flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="focus-ring group inline-flex items-center gap-3 rounded-lg bg-blue-400 px-5 py-3.5 text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-300"
+              className="focus-ring group inline-flex items-center gap-3 rounded-lg bg-blue-400 px-2 py-3 text-xs min-[360px]:px-3 min-[360px]:text-[13px] lg:px-5 lg:py-3.5 lg:text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-300"
             >
               Explore my work
               <ArrowUpRight
@@ -71,14 +61,14 @@ export default function Hero() {
               href={profile.resumePath}
               target="_blank"
               rel="noreferrer"
-              className="focus-ring inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-5 py-3.5 text-sm font-medium text-slate-200 transition duration-200 hover:border-white/30 hover:bg-white/[0.07]"
+              className="focus-ring inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-2 py-3 text-xs min-[360px]:px-3 min-[360px]:text-[13px] lg:px-5 lg:py-3.5 lg:text-sm font-medium text-slate-200 transition duration-200 hover:border-white/30 hover:bg-white/[0.07]"
             >
               <FileText size={16} aria-hidden="true" />
               View resume
             </a>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-5 flex sm:max-lg:justify-center flex-wrap items-center gap-x-4 max-sm:gap-y-1 gap-y-3">
             <a
               href={profile.github}
               target="_blank"
@@ -103,22 +93,19 @@ export default function Hero() {
 
             <span className="hidden h-4 w-px bg-white/15 sm:block" />
 
-            <span className="font-mono text-[11px] tracking-wide text-slate-500">
+            <span className="font-mono text-[11px] tracking-wide text-slate-400">
               {profile.location}
             </span>
           </div>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="hidden min-h-[400px] lg:block"
-        />
+        <Portrait />
       </div>
 
       <a
         href="#about"
-        aria-label="Scroll to about section"
-        className="focus-ring absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full text-[10px] uppercase tracking-[0.2em] text-slate-500 transition-colors hover:text-slate-200 lg:flex"
+        aria-label="Scroll to explore the About section"
+        className="focus-ring absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full text-[10px] uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-slate-200 lg:flex"
       >
         <span>Scroll to explore</span>
         <ArrowDown size={14} aria-hidden="true" />

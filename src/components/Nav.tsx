@@ -82,7 +82,7 @@ export default function Nav() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a
@@ -132,7 +132,7 @@ export default function Nav() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition-colors hover:bg-white/[0.06] md:hidden"
+            className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition-colors hover:bg-white/[0.06] lg:hidden"
           >
             {menuOpen ? (
               <X size={18} aria-hidden="true" />
@@ -146,7 +146,7 @@ export default function Nav() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-white/[0.07] bg-[#090b10]/95 px-6 py-4 backdrop-blur-2xl md:hidden"
+          className="border-t border-white/[0.07] bg-[#090b10]/95 px-6 py-4 backdrop-blur-2xl lg:hidden"
         >
           <ul className="mx-auto flex max-w-7xl flex-col gap-1">
             {links.map((link) => (
