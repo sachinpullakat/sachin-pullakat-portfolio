@@ -109,15 +109,17 @@ export const projects: Project[] = [
     built:
       "A full-stack multi-tenant hiring assessment platform with JWT authentication, role-based access control, immutable question versioning, automated assessment generation, candidate evaluation, manual review, analytics, and PDF reporting.",
     stack: [
+      "TypeScript",
       "Next.js",
       "NestJS",
       "PostgreSQL",
       "Prisma",
+      "Playwright",
       "JWT",
       "RBAC",
       "REST APIs",
     ],
-    result: "143 REST APIs · 466+ unit tests",
+    result: "726 tests passed in GitHub Actions · 647 API, 40 frontend and 39 Playwright",
     resultConfidence: "VERIFIED",
     github: "https://github.com/sachinpullakat/project",
     featured: true,

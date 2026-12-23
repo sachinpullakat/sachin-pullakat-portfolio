@@ -69,7 +69,8 @@ const projectStories: Record<string, ProjectStory> = {
     highlights: [
       "Multi-tenant application architecture",
       "JWT authentication and RBAC",
-      "Assessment workflows and reporting",
+      "Immutable question versions, assessment scoring and PDF reports",
+      "Playwright checks tenant isolation, candidate submission and manual grading.",
     ],
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
@@ -429,7 +430,7 @@ export default function Projects() {
                     )}
 
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {project.stack.slice(0, ["sentinel", "nexusflow"].includes(project.slug) ? project.stack.length : 6).map((technology) => (
+                      {project.stack.slice(0, ["sentinel", "nexusflow", "hiring-assessment-platform"].includes(project.slug) ? project.stack.length : 6).map((technology) => (
                         <span
                           key={technology}
                           className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.035] py-1 pl-1 pr-3 text-[11px] text-white/70 transition-colors hover:border-cyan-300/25 hover:text-white"
