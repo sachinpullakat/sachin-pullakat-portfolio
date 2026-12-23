@@ -2,7 +2,7 @@ export const education = [
   {
     school: "KS Institute of Technology, Bengaluru",
     credential: "B.E. Computer Science and Design Engineering",
-    detail: "Current CGPA: 8.07 · 7th Semester",
+    detail: "Current CGPA: 8.2 · 7th Semester",
     year: "Expected 2027",
   },
   {

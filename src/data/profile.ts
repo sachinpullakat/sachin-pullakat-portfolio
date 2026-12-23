@@ -9,14 +9,14 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sachin-pullakat-santosh-11073b2b9",
   resumePath: "/resume.pdf", // TODO: drop your actual resume PDF into /public/resume.pdf
   summary:
-    "I build applied AI, computer vision, and full-stack systems — from a real-time wildlife detection pipeline to a production-style RAG copilot and a multi-tenant hiring platform. Currently a 7th-semester Computer Science & Design student at KSIT, Bengaluru, working toward AI/software engineering roles.",
+    "I build applied AI, computer vision, and full-stack systems — from a real-time wildlife detection pipeline to an email copilot with term-based retrieval and a multi-tenant hiring platform. Currently a 7th-semester Computer Science & Design student at KSIT, Bengaluru, working toward AI/software engineering roles.",
   heroSupport:
     "I build practical AI systems across computer vision, intelligent automation, and full-stack software — from real-time perception pipelines to production-oriented AI applications.",
 };
 
 export const stats = [
   { label: "7th Semester", sub: "B.E. Computer Science & Design" },
-  { label: "8.07 CGPA", sub: "KSIT, Bengaluru" },
+  { label: "8.2 CGPA", sub: "KSIT, Bengaluru" },
   { label: `${projects.length} End-to-End Projects`, sub: "AI/CV, distributed systems, applied ML" },
   { label: "2 Internships", sub: "Remedinet Technologies, Rinex" },
 ];

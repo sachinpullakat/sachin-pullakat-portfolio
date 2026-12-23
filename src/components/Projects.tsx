@@ -310,8 +310,8 @@ export default function Projects() {
                     <figure className="order-last lg:order-first min-w-0 overflow-hidden rounded-2xl border border-cyan-300/15 bg-[#0b1220]">
                       <img src={story.image} alt="NexusFlow order graph with all four tasks complete and two sync attempts" className="block w-full" />
                       <figcaption className="border-t border-white/10 p-4 text-sm leading-6 text-slate-300">
-                        <strong className="text-cyan-300">Try the live demo.</strong>{" "}
-                        Select “Run live in browser” to watch the Go engine recover a lost lease and retry sync. This sample runs locally in WebAssembly.
+                        <strong className="text-cyan-300">Explore the recording or run it in your browser.</strong>{" "}
+                        Select “Run live in browser” to watch the Go engine recover a lost lease and retry sync. The sample runs locally in WebAssembly without a database.
                       </figcaption>
                     </figure>
                   ) : (
@@ -429,7 +429,7 @@ export default function Projects() {
                     )}
 
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {project.stack.slice(0, project.slug === "sentinel" ? 7 : 6).map((technology) => (
+                      {project.stack.slice(0, ["sentinel", "nexusflow"].includes(project.slug) ? project.stack.length : 6).map((technology) => (
                         <span
                           key={technology}
                           className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.035] py-1 pl-1 pr-3 text-[11px] text-white/70 transition-colors hover:border-cyan-300/25 hover:text-white"
@@ -460,7 +460,7 @@ export default function Projects() {
                           rel="noreferrer"
                           className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                         >
-                          {project.slug === "sentinel" ? "Recorded demo" : "Live demo"}
+                          {project.slug === "sentinel" ? "Recorded demo" : project.slug === "nexusflow" ? "Browser demo" : "Live demo"}
                           <ArrowIcon diagonal />
                         </a>
                       )}
